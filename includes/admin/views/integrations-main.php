@@ -88,6 +88,7 @@ if (! $has_woocommerce && $current_tab === 'woocommerce') {
 			'form_plugins' => __('Form Plugins', 'smart-cloudflare-turnstile'),
 		'membership'   => __('Membership', 'smart-cloudflare-turnstile'),
 		'community'    => __('Community', 'smart-cloudflare-turnstile'),
+		'newsletters'  => __('Newsletters', 'smart-cloudflare-turnstile'),
 		'others'       => __('Others', 'smart-cloudflare-turnstile'),
 	);
 	/**
@@ -208,6 +209,16 @@ if (! $has_woocommerce && $current_tab === 'woocommerce') {
 				'logo'         => $logo_base . 'sure-forms.png',
 			),
 			array(
+				'key'          => 'kadence',
+				'label'        => 'Kadence Forms',
+				'cat'          => 'form_plugins',
+				'plugin_slug'  => 'kadence-blocks',
+				'plugin_file'  => 'kadence-blocks/kadence-blocks.php',
+				'desc'         => __('Beautiful form blocks built into the Kadence Blocks plugin for creating contact forms, surveys, and more.', 'smart-cloudflare-turnstile'),
+				'settings_url' => $settings_base . '&settings_tab=form_plugins',
+				'logo'         => $logo_base . 'kadence.png',
+			),
+			array(
 				'key'          => 'default_wp',
 				'label'        => __('WordPress Forms', 'smart-cloudflare-turnstile'),
 				'cat'          => 'others',
@@ -224,8 +235,28 @@ if (! $has_woocommerce && $current_tab === 'woocommerce') {
 				'plugin_slug'  => 'bbpress',
 				'plugin_file'  => 'bbpress/bbpress.php',
 				'desc'         => __('A lightweight forum plugin that adds discussion boards seamlessly to WordPress sites.', 'smart-cloudflare-turnstile'),
-				'settings_url' => $settings_base . '&settings_tab=others',
+				'settings_url' => $settings_base . '&settings_tab=community',
 				'logo'         => $logo_base . 'bbpress.png',
+			),
+			array(
+				'key'          => 'buddypress',
+				'label'        => 'BuddyPress',
+				'cat'          => 'community',
+				'plugin_slug'  => 'buddypress',
+				'plugin_file'  => 'buddypress/bp-loader.php',
+				'desc'         => __('A social networking plugin that adds community features like profiles, activity streams, and groups.', 'smart-cloudflare-turnstile'),
+				'settings_url' => $settings_base . '&settings_tab=community',
+				'logo'         => $logo_base . 'buddypress.png',
+			),
+			array(
+				'key'          => 'mailpoet',
+				'label'        => 'MailPoet',
+				'cat'          => 'newsletters',
+				'plugin_slug'  => 'mailpoet',
+				'plugin_file'  => 'mailpoet/mailpoet.php',
+				'desc'         => __('An all-in-one email marketing and newsletter plugin for WordPress with beautiful subscription forms.', 'smart-cloudflare-turnstile'),
+				'settings_url' => $settings_base . '&settings_tab=newsletters',
+				'logo'         => $logo_base . 'mailpoet.png',
 			),
 		);
 		?>
@@ -247,6 +278,9 @@ if (! $has_woocommerce && $current_tab === 'woocommerce') {
 					}
 					if ($fid === 'community') {
 						$icon_partial = 'community-icon.php';
+					}
+					if ($fid === 'newsletters') {
+						$icon_partial = 'plugin-icon.php';
 					}
 					if ($fid === 'others') {
 						$icon_partial = 'others-icon.php';
@@ -294,11 +328,10 @@ if (! $has_woocommerce && $current_tab === 'woocommerce') {
 											$active    = ! empty($svc['plugin_file']) ? $is_plugin_active_cb($svc['plugin_file']) : true;
 											$btn_label = '';
 											$btn_url   = '';
-											$is_coming_soon = false;
+											$is_coming_soon = ! empty($svc['coming_soon']) && $svc['coming_soon'] === true;
 
-											// Special handling for BBPress - show "Coming soon" instead of Install
-											if ($svc['key'] === 'bbpress') {
-												$is_coming_soon = true;
+											// Check if integration is marked as "Coming soon"
+											if ($is_coming_soon) {
 												$active = false; // Don't show "Active" badge for coming soon integrations
 												$btn_label = __('Coming Soon', 'smart-cloudflare-turnstile');
 												$btn_url = '#';

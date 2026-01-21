@@ -45,7 +45,7 @@ $keys_verified = get_option('smartct_keys_verified', 0);
 		<?php
 		// Build left tabs: Settings first, then integrations conditionally
 		$settings_tabs = array(
-			'turnstile_settings' => __('Settings', 'smart-cloudflare-turnstile'),
+			'turnstile_settings'      => __('Settings', 'smart-cloudflare-turnstile'),
 			'default_wordpress_forms' => __('WordPress Forms', 'smart-cloudflare-turnstile'),
 		);
 		$has_form_plugins = apply_filters(
@@ -57,18 +57,31 @@ $keys_verified = get_option('smartct_keys_verified', 0);
 				|| defined('FRM_VERSION') || class_exists('FrmAppHelper') || function_exists('load_formidable_forms')
 				|| defined('FORMINATOR_VERSION') || class_exists('\\Forminator') || function_exists('forminator')
 				|| function_exists('evf') || class_exists('EverestForms') || defined('EVF_PLUGIN_FILE')
-				|| defined('SRFM_SLUG') || class_exists('\\SRFM\\Inc\\Form_Submit') )
+				|| defined('SRFM_SLUG') || class_exists('\\SRFM\\Inc\\Form_Submit')
+				|| function_exists('kadence_blocks') || defined('KADENCE_BLOCKS_VERSION') )
 		);
 		$has_woocommerce = class_exists('WooCommerce');
 		if ( $has_woocommerce ) {
 			$settings_tabs['woocommerce'] = __('WooCommerce', 'smart-cloudflare-turnstile');
 		}
-		if ( $has_form_plugins ) {
+		// Form Plugins tab appears when there are form plugin fields registered OR when form plugins are detected
+		if ( $has_form_plugins || ! empty( $fields_structure['form_plugins'] ) ) {
 			$settings_tabs['form_plugins'] = __('Form Plugins', 'smart-cloudflare-turnstile');
 		}
-	if ( ! empty($fields_structure['others']) ) {
-		$settings_tabs['others'] = __('Others', 'smart-cloudflare-turnstile');
-	}
+
+		// Community tab (e.g., bbPress) appears when there are community fields registered
+		if ( ! empty( $fields_structure['community'] ) ) {
+			$settings_tabs['community'] = __('Community', 'smart-cloudflare-turnstile');
+		}
+
+		// Newsletters tab (e.g., MailPoet) appears when there are newsletter fields registered
+		if ( ! empty( $fields_structure['newsletters'] ) ) {
+			$settings_tabs['newsletters'] = __('Newsletters', 'smart-cloudflare-turnstile');
+		}
+
+		if ( ! empty($fields_structure['others']) ) {
+			$settings_tabs['others'] = __('Others', 'smart-cloudflare-turnstile');
+		}
 	/**
 	 * Settings tab navigation security model:
 	 * - Read-only display operation (actual settings changes go through options.php with nonces)
@@ -95,6 +108,10 @@ $keys_verified = get_option('smartct_keys_verified', 0);
 					} elseif ( $sid === 'woocommerce' ) {
 						$icon_partial = 'cart-icon.php';
 					} elseif ( $sid === 'form_plugins' ) {
+						$icon_partial = 'plugin-icon.php';
+					} elseif ( $sid === 'community' ) {
+						$icon_partial = 'community-icon.php';
+					} elseif ( $sid === 'newsletters' ) {
 						$icon_partial = 'plugin-icon.php';
 					} elseif ( $sid === 'others' ) {
 						$icon_partial = 'plugin-icon.php';
