@@ -4,7 +4,7 @@ Tags: captcha, cloudflare, turnstile, security, woocommerce
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,11 +50,11 @@ The plugin is lightweight, loads only when required, and performs server-side ve
 * bbPress Create Topic & Reply Forms
 
 **Why Choose This Plugin:**
-* Zero user friction: no puzzles or image challenges
-* Privacy-focused: respects user privacy while providing security
-* Performance optimized: scripts load only when forms are present
-* Currently free: no premium version, no hidden costs, no tracking
-* Server-side validation: secure verification through Cloudflare's API
+* Zero user friction — no puzzles or image challenges
+* Privacy-focused — respects user privacy while providing security
+* Performance optimized — scripts load only when forms are present
+* Currently free — no premium version, no hidden costs, no tracking
+* Server-side validation — secure verification through Cloudflare's API
 
 == Features ==
 
@@ -84,7 +84,7 @@ Setting up Cloudflare Turnstile protection is straightforward:
 1. Create your Turnstile keys in the Cloudflare dashboard (Site Key and Secret Key)
 2. Navigate to Dashboard → Smart Cloudflare Turnstile in your WordPress admin
 3. Enter your keys and choose which forms to protect
-4. Save your settings. Turnstile will now appear on your selected forms
+4. Save your settings — Turnstile will now appear on your selected forms
 
 That's it! Your forms are now protected from spam and bots.
 
@@ -181,14 +181,3 @@ This plugin connects to Cloudflare Turnstile service to provide CAPTCHA verifica
 
 = 1.0.0 =
 Initial release.
-
-== Credits ==
-
-Built and maintained by <a href="https://mayankmajeji.com/" rel="friend" title="Mayank Majeji">Mayank Majeji</a>, co-founder of <a href="https://pluginauditor.com/" rel="friend">Plugin Auditor</a> and <a href="https://unmaskwp.com/" rel="friend">UnmaskWP</a>.
-
-= More free plugins by the author =
-
-* <a href="https://wordpress.org/plugins/ultimate-auditor/">Ultimate Auditor</a>: check the plugins on your site for security and quality issues, from your WordPress admin.
-* <a href="https://wordpress.org/plugins/menupilot/">MenuPilot</a>: import and export menus, with a preview first.
-
-If this plugin helps you, a rating on WordPress.org helps others find it.
