@@ -1,4 +1,4 @@
-/* global jQuery, ajaxurl, smartct, smartctSystemInfo */
+/* global ajaxurl */
 jQuery(document).ready(function ($) {
 	'use strict';
 
@@ -39,6 +39,7 @@ jQuery(document).ready(function ($) {
 					document.execCommand('copy');
 					showCopied();
 				} catch (err) {
+					// eslint-disable-next-line no-console
 					console.error('Copy failed', err);
 				}
 				document.body.removeChild(ta);
@@ -107,21 +108,19 @@ jQuery(document).ready(function ($) {
 		accordionHeaders.forEach(function (header) {
 			header.addEventListener('click', function () {
 				const item = this.closest('.smartct-accordion-item');
-				if (!item) return;
+				if (!item) {
+					return;
+				}
 
 				const isOpen = item.classList.contains('open');
-				const arrow = item.querySelector(
-					'.smartct-accordion-arrow'
-				);
+				const arrow = item.querySelector('.smartct-accordion-arrow');
 
 				// Close all accordion items
 				document
 					.querySelectorAll('.smartct-accordion-item')
 					.forEach(function (i) {
 						i.classList.remove('open');
-						const a = i.querySelector(
-							'.smartct-accordion-arrow'
-						);
+						const a = i.querySelector('.smartct-accordion-arrow');
 						if (a) {
 							a.innerHTML = '&#9660;'; // Down arrow
 						}
@@ -191,11 +190,7 @@ jQuery(document).ready(function ($) {
 	}
 	function getEffectiveSecretKey() {
 		const $input = $('input[name="smartct_settings[smartct_secret_key]"]');
-		const v = $input.length ? $input.val() : '';
-		if (!v && window.smartct && window.smartct.secretKey) {
-			return window.smartct.secretKey;
-		}
-		return v;
+		return $input.length ? $input.val() : '';
 	}
 
 	// Callback for Turnstile widget
@@ -225,14 +220,14 @@ jQuery(document).ready(function ($) {
 
 		if (!siteKey || !secretKey) {
 			$('.smartct-verification-status .message')
-				.text('Please enter both Site Key and Secret Key.')
+				.text(window.smartct.i18n.enterBothKeys)
 				.addClass('error');
 			return;
 		}
 
 		if (!turnstileToken) {
 			$('.smartct-verification-status .message')
-				.text('Please complete the Turnstile challenge.')
+				.text(window.smartct.i18n.completeTurnstile)
 				.addClass('error');
 			return;
 		}
@@ -271,7 +266,7 @@ jQuery(document).ready(function ($) {
 					$statusIndicator
 						.removeClass('unverified')
 						.addClass('verified')
-						.text('Keys Verified');
+						.text(window.smartct.i18n.keysVerified);
 
 					// Update message
 					$message
@@ -280,7 +275,7 @@ jQuery(document).ready(function ($) {
 						.html(
 							'<div class="twp-status-indicator-box verified">' +
 								'<span class="twp-status-indicator" style="color:#46b450;font-weight:bold;"><span class="dashicons dashicons-yes-alt"></span>' +
-								'Success! Turnstile is working correctly with your API keys.' +
+								window.smartct.i18n.verifySuccessMsg +
 								'</span></div>'
 						);
 
@@ -288,7 +283,7 @@ jQuery(document).ready(function ($) {
 					$previewBox.html(
 						'<div class="twp-status-indicator-box verified">' +
 							'<span class="twp-status-indicator" style="color:#46b450;font-weight:bold;"><span class="dashicons dashicons-yes-alt"></span>' +
-							'Success! Turnstile is working correctly with your API keys.' +
+							window.smartct.i18n.verifySuccessMsg +
 							'</span></div>'
 					);
 
@@ -299,7 +294,7 @@ jQuery(document).ready(function ($) {
 					$statusIndicator
 						.removeClass('verified')
 						.addClass('unverified')
-						.text('Keys Not Verified');
+						.text(window.smartct.i18n.keysNotVerified);
 					$message.text(response.data.message).addClass('error');
 				}
 			},
@@ -307,9 +302,9 @@ jQuery(document).ready(function ($) {
 				$statusIndicator
 					.removeClass('verified')
 					.addClass('unverified')
-					.text('Keys Not Verified');
+					.text(window.smartct.i18n.keysNotVerified);
 				$message
-					.text('Verification failed. Please try again.')
+					.text(window.smartct.i18n.verifyFailed)
 					.addClass('error');
 			},
 			complete() {
@@ -361,21 +356,25 @@ jQuery(document).ready(function ($) {
 					$statusIndicator
 						.removeClass('verified')
 						.addClass('unverified')
-						.text('Keys Not Verified');
+						.text(window.smartct.i18n.keysNotVerified);
 					$message.text(response.data.message).addClass('success');
 					// Clear and enable the input fields
 					$siteKeyField.val('').prop('readonly', false);
 					$secretKeyField.val('').prop('readonly', false);
 					// Replace remove button with verify button
 					$button.replaceWith(
-						'<button type="button" class="button button-secondary" id="smartct-verify-keys">Verify Keys</button>'
+						'<button type="button" class="button button-secondary" id="smartct-verify-keys">' +
+							window.smartct.i18n.verifyKeysButton +
+							'</button>'
 					);
 				} else {
 					$message.text(response.data.message).addClass('error');
 				}
 			},
 			error() {
-				$message.text('Key removal failed.').addClass('error');
+				$message
+					.text(window.smartct.i18n.removalFailed)
+					.addClass('error');
 			},
 			complete() {
 				$spinner.removeClass('is-active');
